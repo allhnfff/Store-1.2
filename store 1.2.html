@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H&T Store - Premium Digital Products</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --primary-dark: #6d28d9;
+            --secondary: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--secondary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            margin-bottom: 3rem;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+
+        .product-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 2rem;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .product-icon i {
+            font-size: 3rem;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .product-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .price-list {
+            background: var(--secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-label {
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .price-value {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--white);
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-info p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: var(--white);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p, .footer-section li {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-store"></i>
+                H&T Store
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#products">Produk</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Digital Products</h1>
+            <p>Dapatkan akses ke berbagai layanan premium dengan harga terjangkau dan garansi terpercaya</p>
+            <div class="hero-badges">
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>100% Terpercaya</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-bolt"></i>
+                    <span>Respon Cepat</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-award"></i>
+                    <span>Sejak 2023</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <div class="container" id="products">
+        <h2 class="section-title">Produk Tersedia</h2>
+        <p class="section-subtitle">Pilih produk digital premium sesuai kebutuhan Anda</p>
+
+        <div class="product-grid">
+            <!-- Canva Pro -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="product-body">
+                    <h3 class="product-title">Canva Pro</h3>
+                    <p class="product-description">Akses semua fitur premium Canva untuk desain grafis profesional</p>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span class="price-label">1 Bulan</span>
+                            <span class="price-value">Rp 6.000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">3 Bulan</span>
+                            <span class="price-value">Rp 16.000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">1 Tahun</span>
+                            <span class="price-value">Rp 25.000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Lifetime</span>
+                            <span class="price-value">Rp 30.000</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="https://wa.me/6285841218112?text=Halo,%20saya%20mau%20order%20Canva%20Pro" class="btn btn-primary" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Netflix Premium -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-film"></i>
+                </div>
+                <div class="product-body">
+                    <h3 class="product-title">Netflix Premium</h3>
+                    <p class="product-description">Nikmati streaming film dan series tanpa batas dengan kualitas 4K</p>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span class="price-label">Semipriv</span>
+                            <span class="price-value">Rp 34.000/bln</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">1p1u</span>
+                            <span class="price-value">Rp 29.000/bln</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">1p2u</span>
+                            <span class="price-value">Rp 19.000/bln</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="https://wa.me/6285841218112?text=Halo,%20saya%20mau%20order%20Netflix%20Premium" class="btn btn-primary" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CapCut Premium -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="product-body">
+                    <h3 class="product-title">CapCut Premium</h3>
+                    <p class="product-description">Edit video seperti profesional dengan fitur premium lengkap</p>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span class="price-label">1 Bulan Private</span>
+                            <span class="price-value">Rp 15.000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">1 Bulan 2u</span>
+                            <span class="price-value">Rp 10.000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">7 Hari Private</span>
+                            <span class="price-value">Rp 6.000</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="https://wa.me/6285841218112?text=Halo,%20saya%20mau%20order%20CapCut%20Premium" class="btn btn-primary" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ChatGPT Premium -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="product-body">
+                    <h3 class="product-title">ChatGPT Premium</h3>
+                    <p class="product-description">Akses ChatGPT Plus dengan model GPT-4 dan fitur lengkap</p>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span class="price-label">GPT 5.0/5.1 (Bulan)</span>
+                            <span class="price-value">Rp 30.000</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">GPT 5.0/5.1 (Minggu)</span>
+                            <span class="price-value">Rp 10.000</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="https://wa.me/6285841218112?text=Halo,%20saya%20mau%20order%20ChatGPT%20Premium" class="btn btn-primary" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- YouTube Premium -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fab fa-youtube"></i>
+                </div>
+                <div class="product-body">
+                    <h3 class="product-title">YouTube Premium</h3>
+                    <p class="product-description">Tonton video tanpa iklan dan download untuk offline</p>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span class="price-label">Indplan</span>
+                            <span class="price-value">Rp 9.000/bln</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Family Slot</span>
+                            <span class="price-value">Rp 6.000/bln</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="https://wa.me/6285841218112?text=Halo,%20saya%20mau%20order%20YouTube%20Premium" class="btn btn-primary" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Apps -->
+            <div class="product-card">
+                <div class="product-icon">
+                    <i class="fas fa-apps"></i>
+                </div>
+                <div class="product-body">
+                    <h3 class="product-title">Premium Lainnya</h3>
+                    <p class="product-description">Berbagai aplikasi premium lainnya sesuai kebutuhan Anda</p>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span class="price-label" style="font-size: 0.85rem;">Spotify, Disney+, VIU, dan lainnya</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label" style="font-size: 0.85rem;">Harga bervariasi, hubungi admin</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <a href="https://wa.me/6285841218112?text=Halo,%20saya%20mau%20tanya%20produk%20premium%20lainnya" class="btn btn-primary" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Tanya Admin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <p class="section-subtitle">Pilih channel komunikasi yang Anda sukai</p>
+            
+            <div class="contact-grid">
+                <a href="https://wa.me/6285841218112" class="contact-card" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>WhatsApp Chat</h3>
+                        <p>Respon cepat 24/7</p>
+                    </div>
+                </a>
+
+                <a href="https://chat.whatsapp.com/C9h8uAhCujyF5Wa4d3XzmS?mode=ems_share_t" class="contact-card" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Group WhatsApp</h3>
+                        <p>Bergabung dengan komunitas</p>
+                    </div>
+                </a>
+
+                <a href="https://www.instagram.com/lyly_st0ree" class="contact-card" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Instagram</h3>
+                        <p>@lyly_st0ree</p>
+                    </div>
+                </a>
+
+                <a href="https://x.com/alexa_yeeu" class="contact-card" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>X (Twitter)</h3>
+                        <p>@alexa_yeeu</p>
+                    </div>
+                </a>
+
+                <a href="https://t.me/lylyst0ree" class="contact-card" target="_blank">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="contact-info">
+                        <h3>Telegram</h3>
+                        <p>Lihat testimoni pelanggan</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-store"></i> H&T Store</h3>
+                <p>Menyediakan berbagai produk digital premium dengan harga terjangkau dan layanan terpercaya sejak 2023.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Produk Populer</h3>
+                <ul>
+                    <li><a href="#products">Canva Pro</a></li>
+                    <li><a href="#products">Netflix Premium</a></li>
+                    <li><a href="#products">ChatGPT Premium</a></li>
+                    <li><a href="#products">YouTube Premium</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#products">Katalog Produk</a></li>
+                    <li><a href="#contact">Hubungi Kami</a></li>
+                    <li><a href="https://t.me/lylyst0ree" target="_blank">Testimoni</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Keunggulan Kami</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Harga Terjangkau</li>
+                    <li><i class="fas fa-check"></i> Garansi Produk</li>
+                    <li><i class="fas fa-check"></i> Respon Cepat</li>
+                    <li><i class="fas fa-check"></i> Amanah & Terpercaya</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023-2025 H&T Store. All rights reserved. Made with <i class="fas fa-heart" style="color: #ef4444;"></i> in Indonesia</p>
+        </div>
+    </footer>
+
+</body>
+</html>
